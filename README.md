@@ -1,15 +1,15 @@
 # prototype
 
-四川省人民医院 · 智慧生物样本资源研究平台 · 产品原型演示
+产品原型演示仓库。每个原型独占一个子目录，拥有独立访问链接。
 
-**在线访问**：https://mcyjq.github.io/prototype/
+## 原型列表
 
-## 说明
+| 原型 | 子目录 | 访问链接 |
+| --- | --- | --- |
+| 智慧生物样本资源研究平台 v1.0 | `biobank/` | https://mchpz.github.io/prototype/biobank/ |
 
-- 原型为单文件 HTML（`index.html`），浏览器直接打开即可交互演示
-- 覆盖模块：数据资产 / 科研工作 / 数据生产 / AI 智能体 / 管理中心
-- 演示数据为虚构脱敏数据，仅用于原型评审
+## 目录规则
 
-## 更新方式
-
-原型迭代后重新 push `index.html` 即可，GitHub Pages 自动生效（约 1-2 分钟延迟）。
+- 每个原型 = 一个子目录（如 `biobank/`、`annotation/`、`pathology/`），原型主文件命名为该子目录下的 `index.html`。
+- 访问链接固定为 `https://mchpz.github.io/prototype/<子目录名>/`，互不干扰。
+- 新增原型时新建子目录上传即可，不影响已有原型的链接。
