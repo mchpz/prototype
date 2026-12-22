@@ -69,22 +69,12 @@ var PRDPack = (function () {
     }
   }
 
-  /* 往 #menu 追加「原型说明」组（若原型已有菜单容器） */
-  function injectMenu() {
-    var menu = el('menu');
-    if (!menu || el('prdMenuGroup')) return;
-    var d = load();
-    if (!d) return;
-    var h = '';
-    h += '<div class="grp" id="prdMenuGroup">原型说明</div>';
-    h += '<div class="mi prd-mi" onclick="PRDPack.view()"><span>▤</span><span>查看 PRD 文档</span></div>';
-    h += '<div class="mi prd-mi" onclick="PRDPack.download()"><span>⇩</span><span>下载 PRD 文档</span></div>';
-    h += '<div class="prd-ver-line">' + metaText() + '</div>';
-    menu.insertAdjacentHTML('beforeend', h);
-  }
+  /* 兼容：旧的「往 #menu 追加原型说明组」不再使用 —— 侧栏已有固定 #prdBox 块，
+   * 再往 #menu 追加一份会造成「查看/下载 PRD 文档」重复（2026-12-22 修正）。
+   * 保留函数名仅为兼容旧调用方。 */
+  function injectMenu() { /* no-op：入口统一由 #prdBox 承担 */ }
 
   function init() {
-    injectMenu();
     mount();
   }
 
