@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>医学影像数据标注平台 · 原型 V1.0（正式归档版 · B+C 数据总览 · 一期二期合并）</title>
+<title>医学影像数据标注平台</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
 html,body{height:100%;overflow:hidden;}
@@ -576,7 +576,7 @@ body{background:#F0F4F9;color:#1F2D3D;font-size:14px;}
 <body>
 <div class="login" id="login">
   <div class="lg-title">医学影像数据标注平台</div>
-  <div class="lg-sub">数据总览 · 原型 V1.0（正式归档版 · B 流程驾驶舱 + C 工作台优先）</div>
+  <div class="lg-sub">医学影像数据标注平台</div>
   <div class="lg-card">
     <div style="font-size:11.5px;color:#909399;margin-bottom:10px">选择角色进入 · 全部能力同屏可用</div>
     <div class="role-grid" id="lgRoles"></div>
@@ -590,7 +590,7 @@ body{background:#F0F4F9;color:#1F2D3D;font-size:14px;}
 
     <!-- PRD_UI_BEGIN --><div class="prd-box" id="prdBox"><div class="prd-box-hd">原型说明</div><div class="prd-box-btns"><button class="prd-btn" onclick="PRDPack.view()">查看 PRD 文档</button><button class="prd-btn" onclick="PRDPack.download()">下载 PRD 文档</button></div><div class="prd-box-meta" id="prdMeta">—</div></div><!-- PRD_UI_END -->
     <div class="menu" id="menu"></div>
-    <div class="foot" id="sideFoot">V1.0 · B+C<br>数据总览</div>
+    <div class="foot" id="sideFoot">数据总览</div>
   </div>
   <div class="main">
     <div class="topbar">
@@ -640,7 +640,7 @@ function toast(msg){
 /* ======================= 数据层 ======================= */
 var DB = { projects:[], studies:[], tasks:[], exports:[], audit:[], sessions:[], seq:72, appeals:[], logs:[] };
 /* T-05：标签字典版本历史（C-06 / F-03-07）—— 版本随数据集冻结，历史版本不可改写 */
-var DICT_VER = { cur:'v1.0', list:[ { ver:'v1.0', date:'2026-12-15', frozen:true,  note:'初版冻结：CT / MR / WSI 三套体系，随数据集冻结（C-06）' } ] };
+var DICT_VER = { cur:'v1.0', list:[ { ver:'v1.0', date:'2026-12-15', frozen:true,  note:'初版冻结：CT / MR / WSI 三套体系，随数据集冻结' } ] };
 
 /* 三个项目（各带 rule_config：双盲 / 一致率阈值 / 退回上限 / 标签版本 / AI 预标注参与阶段） */
 DB.projects = [
@@ -796,11 +796,11 @@ function refreshIdentity(){
   $('uAv').textContent=u.name.charAt(0);
   $('uName').textContent=u.name;
   $('chipRole').textContent=u.role;
-  $('sideFoot').innerHTML='V1.0 · B+C<br>'+esc(u.role)+' · 数据总览';
+  $('sideFoot').innerHTML=esc(u.role)+' · 数据总览';
   renderRoleMenu();
 }
 function renderRoleMenu(){
-  var h='<div class="rsw-hd">切换角色 · 共享同一份演示数据</div>';
+  var h='<div class="rsw-hd">切换角色</div>';
   roleSwitchList().forEach(function(r){
     var u=USERS[r[0]];
     h+='<div class="rsw-item'+(CUR.role===r[0]?' on':'')+'" data-r="'+r[0]+'" onclick="switchRole(\''+r[0]+'\')"><span class="av" style="background:'+roleColor(r[0])+'">'+esc(u.name.charAt(0))+'</span><span><div class="rn">'+esc(r[1])+'</div><div class="rr">'+esc(r[2])+'</div></span><span class="rk">'+(CUR.role===r[0]?'当前':'⇄ 切到此人')+'</span></div>';
@@ -974,7 +974,7 @@ function renderCockpit(){
     var tk=my[0];
     h += '<div class="banner"><div><div class="bt">你有 '+my.length+' 个待办 · 下一个：'+esc(taskTitle(tk))+'</div><div class="bd">'+esc(tk.tid)+' · '+esc(projOf(tk.pid).name)+' · 截止 '+esc(tk.due)+'</div></div><div class="bact"><button class="btn" onclick="openLabel(\''+tk.tid+'\')">开始标注</button></div></div>';
   }
-  h += '<div class="pgh"><div class="pt">数据总览</div><div class="pd">B 方案「流程驾驶舱」：一屏看全站六个节点现在堵在哪，点阻塞项直接下钻处理</div></div>';
+  h += '<div class="pgh"><div class="pt">数据总览</div><div class="pd">一屏看全站六个节点现在堵在哪，点阻塞项直接下钻处理</div></div>';
   h += '<div class="panel"><div class="phead"><span class="t">标注流水线</span><span class="h">六节点状态流 · 点击节点进入对应队列</span></div><div class="pbody">'+renderFlow()+'</div></div>';
   h += '<div class="grid g2"><div class="panel"><div class="phead"><span class="t">阻塞预警</span><span class="h">超时 / 退回 / 待复核</span></div><div class="pbody">'+renderBlockList()+'</div></div>';
   h += '<div class="panel"><div class="phead"><span class="t">快捷入口</span></div><div class="pbody">'+renderQuick(CUR.role)+'</div></div></div>';
@@ -1786,17 +1786,17 @@ function renderReview(){
   /* F-04-08 隔离校验 */
   var isAnnotator=(CUR.role===t.docA||CUR.role===t.docB);
   if(isAnnotator){
-    h+='<div class="infobar err">隔离校验拦截（F-04-08）：当前操作人「'+esc(USERS[CUR.role].name)+'」是标注人，不能复核自己参与过标注的记录（标注人 ≠ 复核人，含历史标注人；管理员不是万能赦免）。你只能把该单改派给其他复核医生。<div style="margin-top:7px"><button class="btn danger sm" onclick="rvTransfer(\''+t.tid+'\')">改派给其他复核医生</button></div></div>';
+    h+='<div class="infobar err">隔离校验拦截：当前操作人「'+esc(USERS[CUR.role].name)+'」是标注人，不能复核自己参与过标注的记录（标注人 ≠ 复核人，含历史标注人；管理员不是万能赦免）。你只能把该单改派给其他复核医生。<div style="margin-top:7px"><button class="btn danger sm" onclick="rvTransfer(\''+t.tid+'\')">改派给其他复核医生</button></div></div>';
   }
   /* T-02 / Q-05 待仲裁：退回次数用尽 → 科室管理员裁决（升级 → 降级定稿） */
   if(t.st==='待仲裁'){
-    h+='<div class="infobar err"><b>待仲裁（Q-05 三级出口）</b>：该单退回次数已用尽（'+(t.retCnt||0)+'/'+ (p.returnMax||2) +'），已升级科室管理员裁决。裁决后走「降级定稿（标记低质量）」或「退回重画」。</div>';
+    h+='<div class="infobar err"><b>待仲裁</b>：该单退回次数已用尽（'+(t.retCnt||0)+'/'+ (p.returnMax||2) +'），已升级科室管理员裁决。裁决后走「降级定稿（标记低质量）」或「退回重画」。</div>';
     h+='<div class="panel"><div class="phead"><span class="t">升级仲裁 · '+esc(t.tid)+'</span><span class="h">'+esc(taskTitle(t))+' · A:'+esc(usName(t.docA))+(t.docB?' / B:'+esc(usName(t.docB)):'')+'</span></div><div class="pbody">';
     h+='<div style="font-size:12.5px;color:#606266;line-height:1.9;margin-bottom:8px">退回次数：'+(t.retCnt||0)+' / '+(p.returnMax||2)+' · 最近退回原因：'+esc(t.retReason||'—')+'</div>';
     if(CUR.role!=='admin'){
       h+='<div class="infobar">仅科室管理员可裁决（当前角色：'+esc(USERS[CUR.role].role)+'）</div>';
     }else if(t.docA===CUR.role||t.docB===CUR.role){
-      h+='<div class="infobar err">拦截 · REVIEW_SELF_ANNOTATION · 标注人不能仲裁自己参与的单（F-04-08：转派或由他人裁，无人可裁挂待仲裁、不硬裁）</div>';
+      h+='<div class="infobar err">拦截 · REVIEW_SELF_ANNOTATION · 标注人不能仲裁自己参与的单（转派或由他人裁，无人可裁挂待仲裁、不硬裁）</div>';
     }else{
       h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" onclick="rvDegrade(CUR.rvTask)">降级定稿（标记低质量）</button><button class="btn warn" onclick="rvDecide(\'redraw\')">退回重画</button></div>';
       h+='<div style="margin-top:8px;font-size:11.5px;color:#909399">降级定稿 = 三级出口的第二级：低质量标记随导出生效并在导出审计中提示（4.4.4）</div>';
@@ -2102,7 +2102,7 @@ function rvBack(){
   if(!r){ toast('退回必须填写原因'); return; }
   if((t.retCnt||0)>=(projOf(t.pid).returnMax||2)){
     if(CUR.role==='admin'){ rvEscalate(t); return; }
-    toast('退回次数已用尽 · 按 Q-05 升级科室管理员裁决（请管理员在复核工作台处理）'); return;
+    toast('退回次数已用尽 · 升级科室管理员裁决（请管理员在复核工作台处理）'); return;
   }
   var _stb=t.st; t.st='已退回'; t.retCnt=(t.retCnt||0)+1; t.retReason=r;
   audit('退回', t.tid, '状态 '+_stb+' → 已退回 · 退回次数 '+Math.max(0,t.retCnt-1)+' → '+t.retCnt+' · 原因：'+(t.retReason||'—'));
@@ -2139,11 +2139,11 @@ function qcProjStat(p){
 /* 质量报告区块（合并进标注项目页，原 renderQC 入口已下线） */
 function renderQCSection(){
   var m=qcMetrics();
-  var h='<div class="qc-sec">质量报告 <span class="sub">一致率 / 退回率 / 与终稿符合度（Q-04 双指标并记）</span></div>';
+  var h='<div class="qc-sec">质量报告 <span class="sub">一致率 / 退回率 / 与终稿符合度</span></div>';
   h+='<div class="grid g4"><div class="kpi"><div class="k">平均一致率</div><div class="v">'+(m.avg*100).toFixed(0)+'%</div><div class="s">已定稿 '+m.fixed+' 条</div></div>';
   h+='<div class="kpi"><div class="k">退回率</div><div class="v">'+m.rate+'%</div><div class="s">'+m.retCnt+' 条有退回</div></div>';
-  h+='<div class="kpi"><div class="k">与终稿符合度</div><div class="v">'+(m.avg*100).toFixed(0)+'%</div><div class="s">对外举证口径（Q-04）</div></div>';
-  h+='<div class="kpi"><div class="k">有效耗时</div><div class="v">2.4h</div><div class="s">墙钟 + 操作累计（Q-06）</div></div></div>';
+  h+='<div class="kpi"><div class="k">与终稿符合度</div><div class="v">'+(m.avg*100).toFixed(0)+'%</div><div class="s">对外举证口径</div></div>';
+  h+='<div class="kpi"><div class="k">有效耗时</div><div class="v">2.4h</div><div class="s">墙钟 + 操作累计</div></div></div>';
   h+='<div class="panel"><div class="phead"><span class="t">各项目一致率</span><span class="h">按项目聚合已定稿任务的一致率，对照各自阈值</span></div><div class="pbody">';
   DB.projects.forEach(function(p){
     var q=qcProjStat(p);
@@ -2264,10 +2264,10 @@ function renderProjects(){
       h+='<div class="kcard"><div class="kn">'+st.pct+'%</div><div class="kl">完成率</div></div>';
       h+='</div>';
       h+='<div class="tblwrap" style="margin-top:4px"><table class="tbl"><thead><tr><th>规则项</th><th>值</th><th>说明</th></tr></thead><tbody>';
-      h+='<tr><td>是否双盲</td><td>'+(p.doubleBlind?'是':'否')+'</td><td>双盲 = A/B 各自独立标注，比对前不可互看（Q-01 接口隔离）</td></tr>';
-      h+='<tr><td>一致率通过线</td><td>'+(p.agreeLine*100)+'%</td><td>低于此线进入裁决（F-05-02 阈值）</td></tr>';
-      h+='<tr><td>允许退回次数</td><td>'+p.returnMax+' 次</td><td>用尽后按 Q-05 升级科室管理员</td></tr>';
-      h+='<tr><td>标签字典版本</td><td>'+esc(p.labelVer)+'</td><td>版本随数据集冻结（C-06）</td></tr>';
+      h+='<tr><td>是否双盲</td><td>'+(p.doubleBlind?'是':'否')+'</td><td>双盲 = A/B 各自独立标注，比对前不可互看（接口隔离）</td></tr>';
+      h+='<tr><td>一致率通过线</td><td>'+(p.agreeLine*100)+'%</td><td>低于此线进入裁决</td></tr>';
+      h+='<tr><td>允许退回次数</td><td>'+p.returnMax+' 次</td><td>用尽后升级科室管理员</td></tr>';
+      h+='<tr><td>标签字典版本</td><td>'+esc(p.labelVer)+'</td><td>版本随数据集冻结</td></tr>';
       h+='</tbody></table></div>';
       /* V5.1w 关联病例 */
       var lkIds=pjLinkIds(p);
@@ -2671,7 +2671,7 @@ function pjOpenForm(pid){
   h+='<div class="f2"><div class="field"><label>负责人</label><input type="text" id="pjFOwner" value="'+esc(obj.owner||'')+'"></div><div class="field"><label>截止日期</label><input type="date" id="pjFDue" value="'+esc(obj.due||'')+'"></div></div>';
   h+='<div class="f2"><div class="field"><label>一致率通过线（%）</label><input type="text" id="pjFAgree" value="'+Math.round(obj.agreeLine*100)+'"></div><div class="field"><label>允许退回次数</label><input type="text" id="pjFRet" value="'+obj.returnMax+'"></div></div>';
   h+='<div class="f2"><div class="field"><label>标签字典版本</label><select id="pjFVer">'+DICT_VER.list.map(function(v){ return '<option value="'+esc(v.ver)+'"'+((obj.labelVer||'v1.0')===v.ver?' selected':'')+'>'+esc(v.ver)+(v.frozen?'（已冻结）':'（当前）')+'</option>'; }).join('')+'</select></div><div class="field"><label>&nbsp;</label><label class="chk"><input type="checkbox" id="pjFBlind" '+(obj.doubleBlind?'checked':'')+'> 双盲 A/B（两人各自独立标注）</label></div></div>';
-  h+='<div class="f2"><div class="field"><label>AI 预标注参与阶段</label><select id="pjFaiPreStage">'+AI_STAGE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(obj.aiPreStage===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div><div class="field"><label>&nbsp;</label><span style="font-size:11.5px;color:#909399">默认「关闭」；开启后运行 AI 预标注通道，结果来源标记为 AI（CT-08）。对外宣传不得在开启全流程的项目上使用「双盲」表述</span></div></div>';
+  h+='<div class="f2"><div class="field"><label>AI 预标注参与阶段</label><select id="pjFaiPreStage">'+AI_STAGE_OPTS.map(function(o){return '<option value="'+o[0]+'"'+(obj.aiPreStage===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div><div class="field"><label>&nbsp;</label><span style="font-size:11.5px;color:#909399">默认「关闭」；开启后运行 AI 预标注通道，结果来源标记为 AI。对外宣传不得在开启全流程的项目上使用「双盲」表述</span></div></div>';
   h+='<div class="field"><label>项目说明</label><textarea id="pjFDesc" placeholder="项目说明（可选）">'+esc(obj.desc||'')+'</textarea></div>';
   if(isNew){
     h+='<div class="pj-link" id="pjFormLink"><div class="pj-opt-hd"><div class="pj-opt-t"><span class="t">关联病例 <span class="cnt" id="pjFormCnt">已选 '+pjLinkSelCount(lk)+' 例</span></span><span class="hint">勾选的病例保存后归入本项目；不勾选则先创建空项目</span></div></div><div id="pjFormPickBox">'+pjFormLinkHtml(obj.pid,lk)+'</div></div>';
@@ -3103,7 +3103,7 @@ function ingest2nd(){
 
 /* ======================= 导出审批 ======================= */
 function renderExport(){
-  var h='<div class="pgh"><div class="pt">导出审批</div><div class="pd">导出须「申请 → 审批 → 放行」；仅定稿数据可导出；导出操作记操作人、时间、条数、范围（F-07-04）</div></div>';
+  var h='<div class="pgh"><div class="pt">导出审批</div><div class="pd">导出须「申请 → 审批 → 放行」；仅定稿数据可导出；导出操作记操作人、时间、条数、范围</div></div>';
   h+='<div class="panel"><div class="phead"><span class="t">导出申请</span><span class="r"><button class="btn pri sm" onclick="expApply()">新建导出申请</button></span></div><div class="pbody">';
   h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>编号</th><th>数据集</th><th>条数</th><th>范围</th><th>格式</th><th>申请人</th><th>状态</th><th>操作</th></tr></thead><tbody>';
   DB.exports.forEach(function(e){
@@ -3346,7 +3346,7 @@ function renderUsers(){
     if(kw && (x.u.name+x.u.role+x.k).toLowerCase().indexOf(kw)<0) return false;
     return true;
   });
-  var h='<div class="sys-pgh"><div><div class="pt">用户管理</div><div class="pd">平台账号清单：4 个演示角色（标注医生 A/B · 复核医生 · 科室管理员），演示环境共享同一份数据</div></div><div><button class="btn pri sm" onclick="toast(\'演示环境：用户由平台初始化，不支持新增\')">＋ 新增用户</button></div></div>';
+  var h='<div class="sys-pgh"><div><div class="pt">用户管理</div><div class="pd">平台账号清单：标注医生 A/B · 复核医生 · 科室管理员，共享同一份数据</div></div><div><button class="btn pri sm" onclick="toast(\'演示环境：用户由平台初始化，不支持新增\')">＋ 新增用户</button></div></div>';
   h+='<div class="sys-kpis">';
   h+='<div class="sys-kpi"><div class="k">用户总数</div><div class="v">'+list.length+'</div><div class="s">当前均为启用</div></div>';
   h+='<div class="sys-kpi"><div class="k">标注医生</div><div class="v">'+list.filter(function(x){return x.k==='docA'||x.k==='docB';}).length+'</div><div class="s">王医生 / 李医生</div></div>';
@@ -3364,11 +3364,10 @@ function renderUsers(){
   if(!flt.length) h+='<tr><td colspan="6"><div class="empty">没有匹配的用户</div></td></tr>';
   flt.forEach(function(x){
     var u=x.u;
-    var tag=x.k==='docA'?'标注医生 A':x.k==='docB'?'标注医生 B':x.k==='reviewer'?'复核医生':'科室管理员（兼科研负责人·专家仲裁，决议 R-02/R-03）';
+    var tag=x.k==='docA'?'标注医生 A':x.k==='docB'?'标注医生 B':x.k==='reviewer'?'复核医生':'科室管理员（兼科研负责人·专家仲裁）';
     h+='<tr><td><b>'+esc(u.name)+'</b></td><td style="color:#909399;font-family:ui-monospace,Menlo,monospace;font-size:11.5px">'+esc(x.k)+'</td><td><span class="tag blue">'+esc(u.role)+'</span></td><td style="font-size:11.5px;color:#606266">'+esc(tag)+'</td><td><span class="tag green">启用</span></td><td><span class="link" onclick="CUR_SYS.roleSel=\''+x.k+'\';go(\'roles\')">查看权限</span></td></tr>';
   });
   h+='</tbody></table></div></div>';
-  h+='<div class="infobar">说明：本原型为单页演示，切换角色请用顶栏「⇄ 切换角色」；用户权限以「角色权限」页的矩阵为准。</div>';
   return h;
 }
 
@@ -3382,7 +3381,7 @@ var SYS_PERMS=[
   ['病例列表','✓','✓','✓'],
   ['标注项目','✓','✓','✓'],
   ['系统管理','—','—','✓'],
-  ['F-04-08 隔离校验','标注人不得复核本人记录（含历史）','同左','同左']
+  ['隔离校验','标注人不得复核本人记录（含历史）','同左','同左']
 ];
 function renderRoles(){
   var sel=CUR_SYS.roleSel||'docA';
@@ -3405,7 +3404,7 @@ function renderRoles(){
   h+='</tbody></table></div></div></div>';
   h+='<div class="grid g2"><div class="panel"><div class="phead"><span class="t">角色说明</span></div><div class="pbody" style="font-size:12px;color:#606266;line-height:1.9">';
   h+='<b>标注医生</b>：领取任务、在标注工作台勾画、提交。标注医生 A/B 为双盲对照的两名执行人。<br>';
-  h+='<b>复核医生</b>：复核队列、复核定稿、四选一裁决；受「F-04-08 隔离校验」约束，标注人不得复核自己参与的记录。<br>';
+  h+='<b>复核医生</b>：复核队列、复核定稿、四选一裁决；受「隔离校验」约束，标注人不得复核自己参与的记录。<br>';
   h+='<b>科室管理员</b>：标注项目、病例列表、导出审批、系统菜单（用户/权限/字典/日志/配置），并兼科研负责人与专家仲裁。</div></div>';
   h+='<div class="panel"><div class="phead"><span class="t">当前视角：'+esc(USERS[sel].role)+' · '+esc(USERS[sel].name)+'</span></div><div class="pbody"><div class="sys-pre">可用菜单：' + ['数据总览','我的任务','标注项目','病例列表','导出审批'].concat(sel==='admin'?['用户管理','角色权限','标签字典','操作日志','系统配置']:[]).join(' · ') + '</div></div></div></div>';
   return h;
@@ -3423,11 +3422,11 @@ function renderDict(){
   var kw=(CUR_SYS.dictKw||'').trim().toLowerCase();
   var cur=CUR_SYS.dictMod;
   var total=0; mods.forEach(function(m){ total+=(LABELS[m]||[]).length; });
-  var h='<div class="sys-pgh"><div><div class="pt">标签字典</div><div class="pd">按模态分体系（影像 / 病理并存，C-09）；标签是标注、复核、导出的共同语言，改动字典须升版本并冻结历史</div></div><div><button class="btn sm" onclick="dictNewVer()" title="升级字典版本：新版本生效，历史版本保留冻结">↑ 升级版本</button><button class="btn pri sm" style="margin-left:8px" onclick="toast(\'演示环境：字典只读，新增标签请联系管理员\')">＋ 新增标签</button></div></div>';
+  var h='<div class="sys-pgh"><div><div class="pt">标签字典</div><div class="pd">按模态分体系（影像 / 病理并存）；标签是标注、复核、导出的共同语言，改动字典须升版本并冻结历史</div></div><div><button class="btn sm" onclick="dictNewVer()" title="升级字典版本：新版本生效，历史版本保留冻结">↑ 升级版本</button><button class="btn pri sm" style="margin-left:8px" onclick="toast(\'演示环境：字典只读，新增标签请联系管理员\')">＋ 新增标签</button></div></div>';
   h+='<div class="sys-kpis">';
   h+='<div class="sys-kpi"><div class="k">体系数</div><div class="v">'+mods.length+'</div><div class="s">CT / MR / WSI</div></div>';
   h+='<div class="sys-kpi"><div class="k">标签总数</div><div class="v">'+total+'</div><div class="s">'+mods.map(function(m){return m+' '+(LABELS[m]||[]).length;}).join(' · ')+'</div></div>';
-  h+='<div class="sys-kpi"><div class="k">字典版本</div><div class="v">'+esc(DICT_VER.cur)+'</div><div class="s">'+(DICT_VER.list.length-1>0?('历史 '+(DICT_VER.list.length-1)+' 个版本已冻结'):'初版即冻结（C-06）')+'</div></div>';
+  h+='<div class="sys-kpi"><div class="k">字典版本</div><div class="v">'+esc(DICT_VER.cur)+'</div><div class="s">'+(DICT_VER.list.length-1>0?('历史 '+(DICT_VER.list.length-1)+' 个版本已冻结'):'初版即冻结')+'</div></div>';
   h+='<div class="sys-kpi"><div class="k">当前标注项目</div><div class="v">'+DB.projects.filter(function(p){return !p.archived;}).length+'</div><div class="s">均引用各模态字典</div></div>';
   h+='</div>';
   h+='<div class="panel"><div class="phead"><span class="t">标签字典</span><span class="h">当前体系：'+esc(cur)+' · '+(LABELS[cur]||[]).length+' 个标签</span></div>';
@@ -3448,8 +3447,7 @@ function renderDict(){
   DICT_VER.list.forEach(function(v){
     h+='<tr><td><b>'+esc(v.ver)+'</b></td><td>'+esc(v.date)+'</td><td>'+(v.frozen?'<span class="tag gray">已冻结</span>':'<span class="tag green">当前</span>')+'</td><td style="font-size:11.5px;color:#606266">'+esc(v.note||'—')+'</td></tr>';
   });
-  h+='</tbody></table></div><div style="margin-top:8px;font-size:11.5px;color:#909399">冻结规则：历史版本不可修改、不可删除；项目 labelVer 指向的版本随数据集冻结（C-06），升级后新标注引用新版本，历史标注保持原版本。</div></div></div>';
-  h+='<div class="infobar">设计提示：完整字典建议每标签补「定义/判定标准 + 上级标签 + 允许的勾画方式」三列字段；当前原型只保留「颜色 / 名称 / 英文码」最小集。</div>';
+  h+='</tbody></table></div><div style="margin-top:8px;font-size:11.5px;color:#909399">冻结规则：历史版本不可修改、不可删除；项目 labelVer 指向的版本随数据集冻结，升级后新标注引用新版本，历史标注保持原版本。</div></div></div>';
   return h;
 }
 /* T-05：升级字典版本（新版本生效；旧版本自动冻结） */
@@ -3482,7 +3480,7 @@ function renderLogs(){
     if(kw && (a.time+a.who+a.act+a.obj+(a.change||'')).toLowerCase().indexOf(kw)<0) return false;
     return true;
   });
-  var h='<div class="sys-pgh"><div><div class="pt">操作日志</div><div class="pd">全平台操作流水（提交 / 审批 / 退回 / 定稿 / 导出…）：操作人、动作、对象、时间、前后值（F-08-02）</div></div><div><button class="btn sm" onclick="toast(\'已导出日志（演示）\')">导出日志</button></div></div>';
+  var h='<div class="sys-pgh"><div><div class="pt">操作日志</div><div class="pd">全平台操作流水（提交 / 审批 / 退回 / 定稿 / 导出…）：操作人、动作、对象、时间、前后值</div></div><div><button class="btn sm" onclick="toast(\'已导出日志（演示）\')">导出日志</button></div></div>';
   h+='<div class="sys-kpis">';
   h+='<div class="sys-kpi"><div class="k">日志总数</div><div class="v">'+DB.audit.length+'</div><div class="s">当前会话累计</div></div>';
   h+='<div class="sys-kpi"><div class="k">今日条数</div><div class="v">'+DB.audit.filter(function(a){return String(a.time).indexOf(today())===0;}).length+'</div><div class="s">当天产生的操作</div></div>';
@@ -3510,7 +3508,7 @@ function renderLogs(){
 
 /* ---- T-03 申诉处理（申诉队列 + 重审） ---- */
 function renderAppeals(){
-  var h='<div class="sys-pgh"><div><div class="pt">申诉处理</div><div class="pd">申诉不改任务状态机：仅给单子打 appeal_status（无 / 待重审 / 已维持 / 已改判）；一次申诉一次重审即终，不做多轮仲裁（F-04-09 / 4.4.3）</div></div></div>';
+  var h='<div class="sys-pgh"><div><div class="pt">申诉处理</div><div class="pd">申诉不改任务状态机：仅给单子打 appeal_status（无 / 待重审 / 已维持 / 已改判）；一次申诉一次重审即终，不做多轮仲裁</div></div></div>';
   var list=DB.tasks.filter(function(t){ return t.appealStatus && t.appealStatus!=='无'; });
   if(CUR.apTask){
     var t=DB.tasks.filter(function(x){return x.tid===CUR.apTask;})[0];
@@ -3520,7 +3518,7 @@ function renderAppeals(){
     h+='<div style="font-size:12.5px;color:#606266;line-height:1.9;margin-bottom:8px">项目：'+esc(p.name)+' · A:'+esc(usName(t.docA))+(t.docB?' / B:'+esc(usName(t.docB)):'')+' · 原复核：'+esc(usName(t.reviewer||'reviewer'))+'<br>任务状态：<b>'+esc(stShow(t))+'</b> · 申诉状态：<b>'+esc(apStatus(t))+'</b> · 申诉人：'+esc(usName(t.appealBy))+' · '+esc(t.appealAt||'—')+'<br>申诉理由：'+esc(t.appealReason||'—')+'</div>';
     if(t.appealStatus==='待重审'){
       if(CUR.role==='admin' && (t.docA===CUR.role||t.docB===CUR.role)){
-        h+='<div class="infobar err">拦截 · REVIEW_SELF_ANNOTATION · 原复核人/标注人不能重审（F-04-08 铁律同样约束重审人）</div>';
+        h+='<div class="infobar err">拦截 · REVIEW_SELF_ANNOTATION · 原复核人/标注人不能重审（同一条隔离铁律同样约束重审人）</div>';
       }else if(CUR.role!=='admin'){
         h+='<div class="infobar">仅科室管理员可重审（当前角色：'+esc(USERS[CUR.role].role)+'）</div>';
       }else{
@@ -3547,7 +3545,7 @@ function renderAppeals(){
 function renderSys(){
   var tab=CUR_SYS.sysTab||'param';
   var h='<div class="sys-pgh"><div><div class="pt">系统配置</div><div class="pd">平台级参数：系统参数 · 自动规则 · 通道配置 · DICOM 脱敏（影像类检查） · 界面偏好</div></div><div><button class="btn pri sm" onclick="toast(\'演示环境：配置已保存\')">保存配置</button></div></div>';
-  if(tab==='dsm'){ return h+'<div class="panel"><div class="pbody">'+renderDsmPane()+'</div></div>'+'<div class="infobar">说明：演示环境中所有配置项只读；真实部署按医院要求可配。</div>'; }
+  if(tab==='dsm'){ return h+'<div class="panel"><div class="pbody">'+renderDsmPane()+'</div></div>'; }
   h+='<div class="panel"><div class="tabs">';
   [['param','系统参数'],['rule','自动规则'],['chan','通道配置'],['dsm','DICOM 脱敏'],['ui','界面偏好']].forEach(function(t){
     h+='<div class="tab'+(tab===t[0]?' on':'')+'" onclick="CUR_SYS.sysTab=\''+t[0]+'\';showPage(\'sys\')">'+t[1]+'</div>';
@@ -3568,7 +3566,7 @@ function renderSys(){
      ['超截止自动标红提醒','任务超过截止日期未完成，在我的任务与驾驶舱标红',true],
      ['退回超上限禁止继续标注','已退回次数达到项目上限后锁定标注入口',false],
      ['导出须审批后才能下载','未审批放行的导出申请不提供下载入口',true],
-     ['F-04-08 隔离校验','标注人不得复核本人参与的记录（含历史标注人）',true],
+     ['隔离校验','标注人不得复核本人参与的记录（含历史标注人）',true],
      ['标签字典随数据集冻结','导出时写入 labelVer，历史版本不可被改写',true]].forEach(function(r){
       h+='<div class="qc-row"><span class="nm">'+esc(r[0])+'</span><span class="rt" style="display:block;font-weight:400;color:#909399;font-size:11.5px;margin-top:2px">'+esc(r[1])+'</span><span class="sys-sw'+(r[2]?' on':'')+'" onclick="toast(\'演示环境：规则开关不可更改\')"></span></div>';
     });
@@ -3589,7 +3587,6 @@ function renderSys(){
     h+='</div>';
   }
   h+='</div></div>';
-  h+='<div class="infobar">说明：演示环境中所有配置项只读；真实部署按医院要求可配。</div>';
   return h;
 }
 
