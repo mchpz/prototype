@@ -931,8 +931,15 @@ DB.studies = [
     clinical_dx:'突发左侧肢体无力 1 天', findings:'右侧基底节区见斑片状 T2 高信号影，边界欠清，范围约 18mm×12mm；脑室系统未见明显受压', impression:'右侧基底节区急性/亚急性脑梗灶' },
   { sid:'S-005', site:'东院', acc:'IMG-2026-005', pid:'P-2026-003', pat:'赵丽华', sex:'女', age:53, modality:'MR', exam:'头颅 MR FLAIR', date:'2026-12-17', slices:20, status:'已入库',
     clinical_dx:'头晕伴记忆力下降 3 月', findings:'双侧脑室旁及半卵圆中心见多发斑点状 FLAIR 高信号，无占位效应，中线结构居中', impression:'脑白质多发缺血性改变' },
-  { sid:'S-006', site:'本部', acc:'IMG-2026-006', pid:'P-2026-001', pat:'周明',   sex:'男', age:71, modality:'CT', exam:'胸部 CT 平扫',  date:'2026-12-18', slices:30, status:'待建任务',
-    clinical_dx:'长期吸烟，咳嗽咳痰 1 月', findings:'双肺纹理增粗紊乱，右肺上叶见多发小结节影，最大约 5mm；未见胸腔积液及气胸', impression:'慢性支气管炎改变；右肺上叶多发微结节，建议定期复查' }
+  { sid:'S-006', site:'本部', acc:'IMG-2026-006', pid:'P-2026-001', pat:'周明',   sex:'男', age:71, modality:'CT', exam:'胸部 CT 平扫',  date:'2026-12-18', slices:30, status:'已入库',
+    clinical_dx:'长期吸烟，咳嗽咳痰 1 月', findings:'双肺纹理增粗紊乱，右肺上叶见多发小结节影，最大约 5mm；未见胸腔积液及气胸', impression:'慢性支气管炎改变；右肺上叶多发微结节，建议定期复查' },
+  /* ---- 演示补充：供任务列表领取的待标注病例（CT / MR / WSI 各 1 例） ---- */
+  { sid:'S-007', site:'本部', acc:'IMG-2026-007', pid:'P-2026-001', pat:'孙桂芳', sex:'女', age:64, modality:'CT', exam:'胸部 CT 平扫',  date:'2026-12-19', slices:26, status:'已入库',
+    clinical_dx:'间断咯血 1 周', findings:'左肺门区见一软组织密度结节，直径约 14mm，边缘可见分叶；左肺下叶斑片状模糊影', impression:'左肺门占位，建议增强 CT 进一步评估' },
+  { sid:'S-008', site:'东院', acc:'IMG-2026-008', pid:'P-2026-003', pat:'吴建国', sex:'男', age:59, modality:'MR', exam:'头颅 MR DWI',  date:'2026-12-20', slices:22, status:'已入库',
+    clinical_dx:'突发右侧肢体麻木 6 小时', findings:'左侧半卵圆中心见点片状 DWI 高信号，ADC 图呈低信号，范围约 10mm×8mm；余脑实质未见异常信号', impression:'左侧半卵圆中心急性期脑梗灶' },
+  { sid:'S-009', site:'本部', acc:'PATH-2026-009', pid:'P-2026-002', pat:'郑淑华', sex:'女', age:61, modality:'WSI', exam:'乳腺穿刺切片（HE）', date:'2026-12-21', slices:1, status:'已入库',
+    clinical_dx:'发现乳腺肿块 2 周', findings:'送检乳腺穿刺组织 5 条，其中 3 条见异型细胞呈筛状排列，核分裂象易见，间质纤维增生', impression:'乳腺浸润性导管癌，建议免疫组化进一步分型' }
 ];
 
 /* 标签字典（影像 + 病理两套体系并存，C-09） */
@@ -974,7 +981,13 @@ DB.tasks = [
     annB:[{type:'poly',label:'tumor',pts:[[21,21],[35,19],[39,30],[30,39],[19,33]]}],
     score:0.94, retCnt:0, due:'2026-12-22', created:'2026-12-16 09:00' },
   { tid:'T-0038', pid:'P-2026-003', sid:'S-004', slice:9, st:'已导出', docA:'docA', docB:'',
-    annA:[{type:'rect',label:'infarct',x:36,y:30,w:16,h:14}], annB:[], retCnt:0, due:'2026-12-18', created:'2026-12-15 09:00' }
+    annA:[{type:'rect',label:'infarct',x:36,y:30,w:16,h:14}], annB:[], retCnt:0, due:'2026-12-18', created:'2026-12-15 09:00' },
+  /* ---- 演示补充：任务列表可直接领取的待标注任务（CT / MR / WSI 全覆盖，A/B 两岗均有单） ---- */
+  { tid:'T-0039', pid:'P-2026-001', sid:'S-006', slice:0, st:'待标注', docA:'docA', docB:'docB', annA:[], annB:[], retCnt:0, due:'2027-01-08', created:'2026-12-29 09:10' },
+  { tid:'T-0040', pid:'P-2026-001', sid:'S-007', slice:5, st:'待标注', docA:'docB', docB:'',     annA:[], annB:[], retCnt:0, due:'2027-01-08', created:'2026-12-29 09:12' },
+  { tid:'T-0041', pid:'P-2026-003', sid:'S-008', slice:3, st:'待标注', docA:'docA', docB:'',     annA:[], annB:[], retCnt:0, due:'2027-01-12', created:'2026-12-29 10:05' },
+  { tid:'T-0042', pid:'P-2026-002', sid:'S-009', slice:0, st:'待标注', docA:'docA', docB:'docB', annA:[], annB:[], retCnt:0, due:'2027-01-15', created:'2026-12-29 10:20' },
+  { tid:'T-0043', pid:'P-2026-003', sid:'S-005', slice:8, st:'待标注', docA:'docB', docB:'',     annA:[], annB:[], retCnt:0, due:'2027-01-12', created:'2026-12-30 08:40' }
 ];
 
 /* 导出记录 */
@@ -1237,9 +1250,8 @@ function projOf(pid){ for(var i=0;i<DB.projects.length;i++) if(DB.projects[i].pi
 function studyOf(sid){ for(var i=0;i<DB.studies.length;i++) if(DB.studies[i].sid===sid) return DB.studies[i]; return {pat:'—',exam:'—',modality:'CT',slices:1}; }
 function taskTitle(t){ var s=studyOf(t.sid); return (s.pat||'病例')+' · '+s.exam+' · 第'+((t.slice||0)+1)+'层'; }
 function myTaskList(role){
-  if(role==='admin' || role==='reviewer'){
-    return DB.tasks.filter(function(t){ return t.st==='待复核'||t.st==='待比对'||t.st==='复核中'; });
-  }
+  /* 管理员 / 复核医生：任务列表展示全量任务（含待标注）；标注医生：仅本人名下 */
+  if(role==='admin' || role==='reviewer') return DB.tasks.slice();
   return DB.tasks.filter(function(t){ return t.docA===role || t.docB===role; });
 }
 function nextTid(){
@@ -1257,19 +1269,10 @@ function myGroupApproved(t){ return t.st==='待复核'||t.st==='待比对'||t.st
 function mtOverdue(t){ return (t.st==='待标注'||t.st==='标注中'||t.st==='已退回') && t.due && t.due < today(); }
 function mtOrd(t){ return t.st==='已退回'?0:(t.st==='标注中'?1:(t.st==='待标注'?2:(t.st==='待复核'?3:(t.st==='待比对'?4:(t.st==='复核中'?5:(t.st==='已定稿'?6:7)))))); }
 function mtGroups(list){
-  var groups=[], map={};
+  /* 一条任务一组：列表按任务逐行展示，不再按病例折叠 */
+  var groups=[];
   list.forEach(function(t){
-    var g=map[t.sid];
-    if(!g){ g={ sid:t.sid, s:studyOf(t.sid), tasks:[] }; map[t.sid]=g; groups.push(g); }
-    g.tasks.push(t);
-  });
-  groups.forEach(function(g){
-    g.tasks.sort(function(a,b){
-      var d=mtOrd(a)-mtOrd(b); if(d) return d;
-      return String(a.due||'9999').localeCompare(String(b.due||'9999'));
-    });
-    g.primary=g.tasks[0];
-    g.over=g.tasks.some(function(t){return mtOverdue(t);});
+    groups.push({ sid:t.sid, s:studyOf(t.sid), tasks:[t], primary:t, over:mtOverdue(t) });
   });
   groups.sort(function(a,b){
     var pa=a.primary.st==='已退回'||a.primary.st==='标注中'?0:(a.primary.st==='待标注'?1:2);
@@ -1287,23 +1290,6 @@ function mtProgHtml(t){
   return '<div class="pj-prog" style="width:78px"><i style="width:'+pct+'%"></i></div>'
     +'<span style="font-size:11px;color:#606266">'+(t.st==='待标注'?'未开始':('层 '+done+'/'+total))+'</span>';
 }
-function mtMiniCard(t,role){
-  var p=projOf(t.pid), meta=ST_META[stShow(t)]||{cls:'gray'};
-  var od=mtOverdue(t);
-  var h='<div class="mtm'+(od?' od':'')+'">';
-  h+='<div class="mtm-h"><span class="tid">'+esc(t.tid)+'</span>'+stTagHtml(t);
-  if(od) h+='<span class="mt-od">超截止</span>';
-  h+='<span class="mtm-p">'+esc(p.name)+' · 第'+((t.slice||0)+1)+'层</span></div>';
-  h+='<div class="mtm-m">截止 '+esc(t.due||'—')+' · A:'+esc(usName(t.docA))+(t.docB?' / B:'+esc(usName(t.docB)):'')+'</div>';
-  h+='<div class="mtm-a">';
-  if(t.st==='待标注'&&(t.docA===role||t.docB===role)) h+='<button class="btn pri sm" onclick="claimTask(\''+t.tid+'\')">标注</button>';
-  if(t.st==='标注中'||t.st==='已退回') h+='<button class="btn pri sm" onclick="openLabel(\''+t.tid+'\')">标注</button>';
-  if((t.st==='待复核'||t.st==='待比对'||t.st==='复核中')&&(role==='reviewer'||role==='admin')) h+='<button class="btn sm" onclick="openReview(\''+t.tid+'\')">复核</button>';
-  if(t.st==='已定稿'||t.st==='已导出') h+='<button class="btn sm" onclick="go(\'export\')">查看导出</button>';
-  if(t.st==='已退回') h+='<span class="mt-ret">退回原因：'+esc(t.retReason||'—')+'</span>';
-  h+='</div></div>';
-  return h;
-}
 function mtRowHtml(g,role){
   var s=g.s||{}, t=g.primary, meta=ST_META[stShow(t)]||{cls:'gray'};
   var od=mtOverdue(t)||g.over;
@@ -1312,24 +1298,21 @@ function mtRowHtml(g,role){
   h+='<tr data-sid="'+esc(g.sid)+'"'+(od?' class="mt-odrow"':'')+'>';
   h+='<td><b>'+esc(s.pat||'—')+'</b> <span style="color:#909399;font-size:11.5px">'+esc(sc)+'</span><div style="font-size:10.5px;color:#A8B3C0">'+esc(s.sid||g.sid||'—')+'</div></td>';
   h+='<td><span class="tag blue">'+esc(s.modality||'—')+'</span></td>';
-  h+='<td class="mt-chk" title="'+esc(s.exam||'')+'">'+esc(s.exam||'—')+'<div style="font-size:11px;color:#909399;overflow:hidden;text-overflow:ellipsis">'+esc(projOf(t.pid).name)+'</div></td>';
+  h+='<td class="mt-chk" title="'+esc(s.exam||'')+'">'+esc(s.exam||'—')+'<div style="font-size:11px;color:#909399;overflow:hidden;text-overflow:ellipsis">'+esc(t.tid)+' · 第'+((t.slice||0)+1)+'层 · '+esc(projOf(t.pid).name)+'</div></td>';
   var stHtml=stTagHtml(t);
-  if(g.tasks.length>1) stHtml+=' <span class="tag gray">'+g.tasks.length+' 个对象</span>';
   if(od) stHtml+=' <span class="mt-od">超截止</span>';
   h+='<td>'+stHtml+(t.st==='已退回'&&t.retReason?'<div class="mt-ret-in" title="'+esc(t.retReason)+'">退回原因：'+esc(t.retReason)+'</div>':'')+'</td>';
   h+='<td><div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">'+mtProgHtml(t)+'</div></td>';
   h+='<td style="font-size:11.5px;color:'+(od?'#C0392B':'#606266')+'">'+esc(t.due||'—')+'</td>';
   h+='<td><div class="pj-act">';
-  if(t.st==='待标注') h+='<button class="btn pri sm" onclick="claimTask(\''+t.tid+'\')">标注</button>';
-  if(t.st==='标注中'||t.st==='已退回') h+='<button class="btn pri sm" onclick="openLabel(\''+t.tid+'\')">标注</button>';
-  if((t.st==='待复核'||t.st==='待比对'||t.st==='复核中')&&(role==='reviewer'||role==='admin')) h+='<button class="btn sm" onclick="openReview(\''+t.tid+'\')">复核</button>';
-  if(t.st==='已定稿'||t.st==='已导出') h+='<button class="btn sm" onclick="toast(\'已进入导出流程\')">查看导出</button>';
-  if((role==='admin')&&t.st!=='已定稿'&&t.st!=='已导出'&&t.st!=='已取消') h+='<span class="link" style="color:#C0392B" onclick="cancelTask(\''+t.tid+'\')">取消任务</span>';
-  if(g.tasks.length>1) h+='<span class="link" onclick="MT.expand=(MT.expand===g.sid?null:g.sid);showPage(\'mytasks\')">'+(MT.expand===g.sid?'收起':'展开 '+g.tasks.length+' 项')+'</span>';
-  h+='</div></td></tr>';
-  if(g.tasks.length>1 && MT.expand===g.sid){
-    h+='<tr class="mt-sub"><td colspan="7">'+g.tasks.map(function(x){return mtMiniCard(x,role);}).join('')+'</td></tr>';
+  /* 操作列只保留「标注」「复核」；管理员 / 复核医生点「标注」只读查看，不领取 */
+  if(t.st==='待标注'||t.st==='标注中'||t.st==='已退回'){
+    if(role==='admin'||role==='reviewer') h+='<button class="btn pri sm" onclick="openLabel(\''+t.tid+'\')" title="管理员 / 复核医生只读查看，不领取">标注</button>';
+    else if(t.st==='待标注') h+='<button class="btn pri sm" onclick="claimTask(\''+t.tid+'\')">标注</button>';
+    else h+='<button class="btn pri sm" onclick="openLabel(\''+t.tid+'\')">标注</button>';
   }
+  if((t.st==='待复核'||t.st==='待比对'||t.st==='复核中')&&(role==='reviewer'||role==='admin')) h+='<button class="btn sm" onclick="openReview(\''+t.tid+'\')">复核</button>';
+  h+='</div></td></tr>';
   return h;
 }
 function renderMyTasks(){
@@ -1350,12 +1333,11 @@ function renderMyTasks(){
   });
   var groups=mtGroups(shown);
   var h='';
-  h+='<div class="pgh"><div class="pt">'+(role==='docA'||role==='docB'?'我的任务':'待办 / 任务队列')+'</div><div class="pd">以病例为主体展示：一行一个病例，同病例多层/多任务收进「展开」；点「标注」直接进阅片工作台</div></div>';
-  var pend=list.filter(function(t){return t.st!=='已定稿'&&t.st!=='已导出'&&t.st!=='已取消';}).length;
-  h+='<div class="banner" style="background:#1B4B8F"><div><div class="bt">今日待办 '+pend+' 条'+(cntOver?' · 超截止 '+cntOver+' 例':'')+'</div><div class="bd">点「领取」开始 · 连续作业模式下提交后自动进下一条</div></div><div class="bact"><button class="btn" onclick="openNextTask()">开始连续作业</button></div></div>';
+  var isMgr=(role==='admin'||role==='reviewer');
+  h+='<div class="pgh"><div class="pt">'+(role==='docA'||role==='docB'?'我的任务':(role==='admin'?'任务列表 · 全量':'待办 / 任务队列'))+'</div><div class="pd">'+(isMgr?'展示全部 '+list.length+' 条任务，一行一个任务（含待标注 / 标注中 / 待复核 / 已定稿）；点「标注」只读进入工作台，点「复核」处理待复核任务':'一行一个任务；点「标注」直接进阅片工作台，提交后自动进入下一条')+'</div></div>';
   h+='<div class="panel"><div class="tabs">';
   tabs.forEach(function(tb){
-    h+='<div class="tab'+(MT.flt===tb[0]?' on':'')+'" data-flt="'+tb[0]+'" onclick="MT.flt=\''+tb[0]+'\';MT.expand=null;showPage(\'mytasks\')">'+tb[1]+' <span style="color:#909399">('+tb[2]+')</span></div>';
+    h+='<div class="tab'+(MT.flt===tb[0]?' on':'')+'" data-flt="'+tb[0]+'" onclick="MT.flt=\''+tb[0]+'\';showPage(\'mytasks\')">'+tb[1]+' <span style="color:#909399">('+tb[2]+')</span></div>';
   });
   h+='</div><div class="pbody">';
   if(!groups.length){
@@ -1369,16 +1351,9 @@ function renderMyTasks(){
     h+='<div class="tblwrap"><table class="mt-tbl"><thead><tr><th style="width:15%">病例</th><th style="width:7%">模态</th><th style="width:28%">检查项目名称</th><th style="width:15%">任务状态</th><th style="width:13%">任务进度</th><th style="width:8%">截止</th><th>操作</th></tr></thead><tbody>';
     groups.forEach(function(g){ h+=mtRowHtml(g,role); });
     h+='</tbody></table></div>';
-    h+='<div style="margin-top:8px;font-size:11.5px;color:#909399">共 '+groups.length+' 个病例 · '+list.length+' 条任务'+(cntTodo?' · 可领取 '+cntTodo+' 条':'')+'</div>';
+    h+='<div style="margin-top:8px;font-size:11.5px;color:#909399">共 '+groups.length+' 条任务'+(cntTodo?' · 可领取 '+cntTodo+' 条':'')+'</div>';
   }
   h+='</div></div>';
-  if(role==='reviewer' || role==='admin'){
-    h+='<div class="panel"><div class="phead"><span class="t">全部任务（管理员视角）</span><span class="h">按状态汇总</span></div><div class="pbody">';
-    var cnt={}; DB.tasks.forEach(function(t){ cnt[t.st]=(cnt[t.st]||0)+1; });
-    h+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
-    Object.keys(cnt).forEach(function(k){ var m=ST_META[k]||{cls:'gray'}; h+='<span class="tag '+m.cls+'" style="font-size:12px;padding:4px 10px">'+k+' '+cnt[k]+'</span>'; });
-    h+='</div></div></div>';
-  }
   return h;
 }
 function usName(u){ if(!u) return '—'; return USERS[u]?USERS[u].name:u; }
@@ -5906,7 +5881,7 @@ function renderQCV2(){
 
 /* ---- 任务列表（标注中心） ---- */
 function renderTaskList(){
-  return renderMyTasks().replace(/showPage\('mytasks'\)/g,"showPage('tasklist')").replace(/onclick="openNextTask\(\)"/,'onclick="openNextTask();if(CUR.page!==\'label\')showPage(\'tasklist\')"');
+  return renderMyTasks().replace(/showPage\('mytasks'\)/g,"showPage('tasklist')");
 }
 
 /* ---- 权限管理（系统管理） ---- */
