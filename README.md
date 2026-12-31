@@ -6,7 +6,7 @@
 
 | 原型 | 子目录 | 访问链接 |
 | --- | --- | --- |
-| 智慧生物样本资源研究平台 v1.0（含 PRD 查看/下载） | `biobank/` | https://mchpz.github.io/prototype/biobank/ |
+| 智慧生物样本资源研究平台 V2.13（含 PRD V1.6 查看/下载） | `biobank/` | https://mchpz.github.io/prototype/biobank/ |
 | 多模态数据标注平台 方案二 V7.6.4（含 PRD V0.2 查看/下载） | `image-annotator/` | https://mchpz.github.io/prototype/image-annotator/ |
 
 ## 目录规则
